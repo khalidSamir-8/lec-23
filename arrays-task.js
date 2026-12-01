@@ -85,3 +85,108 @@ let [array, count] = removeDuplicates(numbers)
 console.log(`unique: ${array}`)
 console.log(`removed: ${count} items`)
 console.log("#################################################")
+
+///////////////////////////////////////////////////////////////////////////////
+// 6.
+function songs(arr, newArr) {
+    let topThree = arr.slice(0, 3);
+    console.log("Top three: " + topThree.join(" | "));
+    arr.splice(arr.indexOf("Song C"), 1);
+    arr.splice(1, 0, "Song X");
+    let finalPlaylist = arr.concat(newArr);
+    console.log(`Final playlist: ${finalPlaylist.join(" | ")}`);
+    console.log(`Songs count: ${finalPlaylist.length}`);
+}
+let playlist = ["Song A", "Song B", "Song C", "Song D", "Song E"];
+let newSongs = ["Song Y", "Song Z"];
+songs(playlist, newSongs)
+console.log("#################################################")
+
+///////////////////////////////////////////////////////////////////////////////
+// 7.
+function srt (arr) {
+    let copy = arr.slice(0, arr.length)
+    console.log("A to Z: " + copy.sort().join(", "))
+    console.log("Z to A: " + copy.reverse().join(", "))
+    console.log("original: " + arr.join(", "))
+    console.log(`First: ${copy.at(-1)}`)
+    console.log(`Last: ${copy[0]}`)
+    let count = 0
+    for (let i of arr) {
+        if (i.length > 4) {
+            count += 1
+        }
+    }
+    console.log(`Names longer than 4 letters: ${count}`)
+}
+let students = ["Omar", "Ahmed", "Sara", "Mona", "Karim"];
+srt(students)
+console.log("#################################################")
+
+///////////////////////////////////////////////////////////////////////////////
+// 8.
+function sentenceInfo(sentence) {
+    let array = sentence.split(" ")
+    console.log(`words: ${array.length}`)
+    console.log(`first: ${array[0]} | Last: ${array.at(-1)}`)
+    const reversed = []
+    let longest = array[0]
+    for (let i = array.length - 1; i >= 0; i--) {
+        reversed.push(array[i])
+        if (array[i].length > longest.length) {longest = array[i]}
+    }
+    console.log(`longest word: ${longest}`)
+    console.log(`reversed: ${reversed.join(" ")}`)
+}
+sentenceInfo("I love learning JavaScript");
+console.log("#################################################")
+
+///////////////////////////////////////////////////////////////////////////////
+// 9.
+    function isPalindrome(word) {
+    let original = word.toLowerCase();
+    let reversed = original.split("").reverse().join("");
+    return original == reversed;
+}
+console.log(isPalindrome("level"));
+console.log(isPalindrome("Racecar"));
+console.log(isPalindrome("hello"));
+console.log("#################################################")
+
+///////////////////////////////////////////////////////////////////////////////
+// 10.
+function commonStudents(a, b) {
+    let result = [];
+    for (let i = 0; i < a.length; i++) {
+        if (b.includes(a[i])) {result.push(a[i]);}
+    }
+    return result;
+}
+
+function onlyIn(a, b) {
+    let result = [];
+    for (let i = 0; i < a.length; i++) {
+        if (!b.includes(a[i])) {result.push(a[i]);}
+    }
+    return result;
+}
+
+function allStudents(a, b) {
+    let combined = a.concat(b);
+    [combined] = removeDuplicates(combined);
+    return combined;
+}
+
+let classA = ["Ali", "Mona", "Omar", "Sara"];
+let classB = ["Sara", "Hassan", "Ali", "Nour"];
+
+let common = commonStudents(classA, classB);
+let inAOnly = onlyIn(classA, classB);
+let inBOnly = onlyIn(classB, classA);
+let all = allStudents(classA, classB);
+
+console.log(`Common (${common.length}): ${common.join(", ")}`);
+console.log(`Only in A (${inAOnly.length}): ${inAOnly.join(", ")}`);
+console.log(`Only in B (${inBOnly.length}): ${inBOnly.join(", ")}`);
+console.log(`All students (${all.length}): ${all.join(", ")}`);
+console.log("#################################################")
