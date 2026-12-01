@@ -190,3 +190,60 @@ console.log(`Only in A (${inAOnly.length}): ${inAOnly.join(", ")}`);
 console.log(`Only in B (${inBOnly.length}): ${inBOnly.join(", ")}`);
 console.log(`All students (${all.length}): ${all.join(", ")}`);
 console.log("#################################################")
+
+///////////////////////////////////////////////////////////////////////////////
+// project.
+let tasks = []
+let doneTasks = []
+
+function addTask (task) {
+    if (task.trim().length == 0) {console.log("task can't be empty")}
+    else if (tasks.includes(task.trim())) {console.log("task already exists")}
+    else {
+        tasks.push(task.trim())
+        console.log(`added: ${task.trim()}`)
+    }
+}
+
+function removeTask (index) {
+    if (tasks.length < index || index <= 0) {console.log("invalid task number")}
+    else {
+        let item = tasks.splice(index - 1, 1)
+        console.log(`removed: ${item}`)
+    }
+}
+
+function completeTask (index) {
+    if (tasks.length < index || index <= 0) {console.log("invalid task number")}    
+    else {
+        console.log(`completed: ${tasks[index -1]}`)
+        doneTasks.push(tasks.splice(index -1, 1).join())
+    }
+}
+
+function showTasks () {
+    console.log(`--- To Do (${tasks.length}) ---`)
+    for (let i = 1; i <= tasks.length; i++) {
+        console.log(`${i}. ${tasks[i-1]}`)
+    }
+    console.log(`--- Done (${doneTasks.length}) ---`)
+    for (let i = 1; i <= doneTasks.length; i++) {
+        console.log(`${i}. ${doneTasks[i-1]}`)
+    }
+}
+
+function clearDone () {
+    console.log(`cleared ${doneTasks.length} done tasks`)
+    doneTasks = []
+}
+
+addTask("Buy milk");
+addTask("Study JS");
+addTask("Go to gym");
+addTask("Study JS");    // Task already exists
+addTask(" ");           // Task can't be empty
+completeTask(1);        // Completed: Buy milk
+removeTask(10);         // Invalid task number
+showTasks();
+clearDone();
+showTasks();
